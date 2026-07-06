@@ -184,8 +184,8 @@ const FUEL_ROWS = [
 const TODAY=new Date();
 const MONTHS=FUEL_ROWS.filter(r=>{
   const d=new Date(r.y,r.m-1,1),ago=new Date(TODAY.getFullYear()-1,TODAY.getMonth(),1);
-  const future=new Date(TODAY.getFullYear(),TODAY.getMonth()+2,1);
-  return d>=ago&&d<future;
+  const thisMonth=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);
+  return d>=ago&&d<thisMonth;
 }).map(r=>({label:`${r.y}年${r.m}月`,key:`${r.y}-${String(r.m).padStart(2,'0')}`}));
 const HTE_DISCOUNTS=[
   {name:"トリプル",val:-550},{name:"TV＋NET",val:-440},{name:"TV or NET＋TEL",val:-330},
