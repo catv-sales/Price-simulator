@@ -362,6 +362,18 @@ function onCompanyChange(pfx,co){
     settoEl.textContent=filtered.length?filtered.map(function(x){return x.name;}).join(" / "):"なし";
     settoEl.classList.remove("empty");
   }
+
+  // 選択中の月がこの会社で使用不可なら月をリセット
+  const currentMonth=getVal(pfx+"-month");
+  if(currentMonth && co && co!=="HTE"){
+    const row=FUEL_ROWS.find(r=>`${r.y}-${String(r.m).padStart(2,'0')}`===currentMonth);
+    const v=row?row[co]:null;
+    if(typeof v!=="number"){
+      STATE[pfx+"-month"]={val:"",label:""};
+      const mEl=document.getElementById(pfx+"-month");
+      if(mEl){mEl.textContent="選択してください";mEl.classList.add("placeholder");}
+    }
+  }
   const cEl=document.getElementById(pfx+"-contact");
   const mEl=document.getElementById(pfx+"-memo");
   if(!co){
