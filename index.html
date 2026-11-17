@@ -135,20 +135,103 @@ html,body{background:var(--bg);color:var(--text);font-family:'Hiragino Kaku Goth
 // マスターデータ
 // ============================================================
 const COMPANIES = {
-  "HTE":      {basicA:{30:902.25,40:1203,50:1503.75,60:1804.5},basicKVA:300.75,t1qty:120,t1p:29.8,t2qty:300,t2p:36.4,t3p:37.97,settos:[{name:"トリプル",val:-550},{name:"TV＋NET",val:-440},{name:"TV or NET＋TEL",val:-330},{name:"TVのみ",val:-220},{name:"NETのみ",val:-220},{name:"なし",val:0},{name:"再送信+TEL",val:-110}]},
-  "東電EP":   {basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:392.06,t1qty:120,t1p:29.85,t2qty:300,t2p:36.45,t3p:40.54,settos:[{name:"なし",val:0}]},
-  "JA":       {basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:null,t1qty:120,t1p:29.8,t2qty:300,t2p:34.95,t3p:36.66,settos:[{name:"なし",val:0}]},
-  "ニチガス": {basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:200,t1p:null,t1fixed:6720,t2qty:300,t2p:35.1,t3p:38.7,settos:[{name:"デガ割▲300",val:-300},{name:"なし",val:0}]},
-  "au":       {basicA:{30:935.24,40:1246.99,50:1558.74,60:1870.49},basicKVA:311.74,t1qty:120,t1p:29.79,t2qty:300,t2p:36.39,t3p:40.48,settos:[{name:"なし",val:0}]},
-  "ソフトバンク":{basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:120,t1p:29.8,t2qty:300,t2p:36.4,t3p:40.49,settos:[{name:"なし（スマホ代の割引）",val:0}]},
-  "ドコモ":   {basicA:{30:1453.25,40:1747,50:2058.75,60:2370.5},basicKVA:311.75,t1qty:120,t1p:29.8,t2qty:300,t2p:36.4,t3p:40.49,settos:[{name:"なし",val:0}]},
-  "ENEOS":    {basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:120,t1p:29.8,t2qty:300,t2p:34.85,t3p:36.9,settos:[{name:"なし",val:0}]},
-  "ミツウロコ":{basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:120,t1p:31.91,t2qty:300,t2p:33.13,t3p:35.79,settos:[{name:"セット割▲220",val:-220},{name:"なし",val:0}]},
-  "ハルエネ": {basicA:{30:763.62,40:1018.16,50:1272.2,60:1527.24},basicKVA:254.54,t1qty:120,t1p:19.88,t2qty:300,t2p:26.48,t3p:30.57,settos:[{name:"なし",val:0}]},
-  "両毛丸善": {basicA:{30:852.87,40:1137.16,50:1421.45,60:1705.74},basicKVA:284.29,t1qty:120,t1p:19.69,t2qty:300,t2p:24.55,t3p:27.44,settos:[{name:"なし",val:0}]},
-  "東京ガス": {basicA:{30:935.22,40:1246.96,50:1558.7,60:1870.44},basicKVA:311.74,t1qty:120,t1p:29.7,t2qty:300,t2p:35.69,t3p:39.5,settos:[{name:"セット割▲275",val:-275},{name:"なし",val:0}]},
-  "鷲ガス":   {basicA:{30:935.22,40:1246.96,50:1558.7,60:1870.44},basicKVA:311.74,t1qty:120,t1p:29.7,t2qty:300,t2p:35.69,t3p:39.5,settos:[{name:"セット割▲275",val:-275},{name:"なし",val:0}]},
-  "エフエネ": {basicA:{30:1320,40:1760,50:2200,60:2640},basicKVA:440,t1qty:120,t1p:20.08,t2qty:300,t2p:25.71,t3p:28.28,settos:[{name:"なし",val:0}]}
+  // rates: [{from:"YYYY-MM", ...単価}] 新しい順。getRates()で適用月の単価を取得
+  "HTE": {
+    settos:[{name:"トリプル",val:-550},{name:"TV＋NET",val:-440},{name:"TV or NET＋TEL",val:-330},{name:"TVのみ",val:-220},{name:"NETのみ",val:-220},{name:"なし",val:0},{name:"再送信+TEL",val:-110}],
+    rates:[
+      {from:"2026-12",basicA:{30:953.84,40:1272.79,50:1591.74,60:1910.69},basicKVA:381.06,t1qty:120,t1p:29.85,t2qty:300,t2p:36.45,t3p:38.02},
+      {from:"2000-01",basicA:{30:902.25,40:1203,50:1503.75,60:1804.5},basicKVA:300.75,t1qty:120,t1p:29.8,t2qty:300,t2p:36.4,t3p:37.97}
+    ]
+  },
+  "東電EP": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      {from:"2000-01",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:392.06,t1qty:120,t1p:29.85,t2qty:300,t2p:36.45,t3p:40.54}
+    ]
+  },
+  "JA": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      {from:"2000-01",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:null,t1qty:120,t1p:29.8,t2qty:300,t2p:34.95,t3p:36.66}
+    ]
+  },
+  "ニチガス": {
+    settos:[{name:"デガ割▲300",val:-300},{name:"なし",val:0}],
+    rates:[
+      {from:"2026-12",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:392.06,t1qty:200,t1p:null,t1fixed:6774,t2qty:300,t2p:35.15,t3p:38.75},
+      {from:"2000-01",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:200,t1p:null,t1fixed:6720,t2qty:300,t2p:35.1,t3p:38.7}
+    ]
+  },
+  "au": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      {from:"2026-12",basicA:{30:935.23,40:1246.98,50:1558.73,60:1870.48},basicKVA:392.05,t1qty:120,t1p:29.84,t2qty:300,t2p:36.44,t3p:40.54},
+      {from:"2000-01",basicA:{30:935.24,40:1246.99,50:1558.74,60:1870.49},basicKVA:311.74,t1qty:120,t1p:29.79,t2qty:300,t2p:36.39,t3p:40.48}
+    ]
+  },
+  "ソフトバンク": {
+    settos:[{name:"なし（スマホ代の割引）",val:0}],
+    rates:[
+      {from:"2026-12",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:392.06,t1qty:120,t1p:29.85,t2qty:300,t2p:36.45,t3p:40.54},
+      {from:"2000-01",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:120,t1p:29.8,t2qty:300,t2p:36.4,t3p:40.49}
+    ]
+  },
+  "ドコモ": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      {from:"2026-12",basicA:{30:1453.25,40:1747,50:2058.75,60:2370.5},basicKVA:392.06,t1qty:120,t1p:29.85,t2qty:300,t2p:36.45,t3p:40.54},
+      {from:"2000-01",basicA:{30:1453.25,40:1747,50:2058.75,60:2370.5},basicKVA:311.75,t1qty:120,t1p:29.8,t2qty:300,t2p:36.4,t3p:40.49}
+    ]
+  },
+  "ENEOS": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      {from:"2026-12",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:392.06,t1qty:120,t1p:29.85,t2qty:300,t2p:34.9,t3p:36.95},
+      {from:"2000-01",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:120,t1p:29.8,t2qty:300,t2p:34.85,t3p:36.9}
+    ]
+  },
+  "ミツウロコ": {
+    settos:[{name:"セット割▲220",val:-220},{name:"なし",val:0}],
+    rates:[
+      {from:"2026-12",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:392.06,t1qty:120,t1p:31.96,t2qty:300,t2p:33.18,t3p:35.84},
+      {from:"2000-01",basicA:{30:935.25,40:1247,50:1558.75,60:1870.5},basicKVA:311.75,t1qty:120,t1p:31.91,t2qty:300,t2p:33.13,t3p:35.79}
+    ]
+  },
+  "ハルエネ": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      // addKVA: kVAあたり追加基本料金(円/kVA), addKWh: 使用量あたり追加単価(円/kWh)
+      {from:"2026-11",basicA:{30:763.62,40:1018.16,50:1272.2,60:1527.24},basicKVA:286,t1qty:120,t1p:19.88,t2qty:300,t2p:26.48,t3p:30.57,addKVA:138.40,addKWh:6.34},
+      {from:"2000-01",basicA:{30:763.62,40:1018.16,50:1272.2,60:1527.24},basicKVA:254.54,t1qty:120,t1p:19.88,t2qty:300,t2p:26.48,t3p:30.57}
+    ]
+  },
+  "両毛丸善": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      {from:"2000-01",basicA:{30:852.87,40:1137.16,50:1421.45,60:1705.74},basicKVA:284.29,t1qty:120,t1p:19.69,t2qty:300,t2p:24.55,t3p:27.44}
+    ]
+  },
+  "東京ガス": {
+    settos:[{name:"セット割▲275",val:-275},{name:"なし",val:0}],
+    rates:[
+      {from:"2027-01",basicA:{30:935.22,40:1246.96,50:1558.7,60:1870.44},basicKVA:392.05,t1qty:120,t1p:29.75,t2qty:300,t2p:35.74,t3p:39.55},
+      {from:"2000-01",basicA:{30:935.22,40:1246.96,50:1558.7,60:1870.44},basicKVA:311.74,t1qty:120,t1p:29.7,t2qty:300,t2p:35.69,t3p:39.5}
+    ]
+  },
+  "鷲ガス": {
+    settos:[{name:"セット割▲275",val:-275},{name:"なし",val:0}],
+    rates:[
+      {from:"2000-01",basicA:{30:935.22,40:1246.96,50:1558.7,60:1870.44},basicKVA:311.74,t1qty:120,t1p:29.7,t2qty:300,t2p:35.69,t3p:39.5}
+    ]
+  },
+  "エフエネ": {
+    settos:[{name:"なし",val:0}],
+    rates:[
+      // addPer10A: 10Aあたり追加基本料金(円/10A)
+      {from:"2026-11",basicA:{30:1320,40:1760,50:2200,60:2640},basicKVA:440,t1qty:120,t1p:20.08,t2qty:300,t2p:25.71,t3p:28.28,addPer10A:233.48},
+      {from:"2000-01",basicA:{30:1320,40:1760,50:2200,60:2640},basicKVA:440,t1qty:120,t1p:20.08,t2qty:300,t2p:25.71,t3p:28.28}
+    ]
+  }
 };
 const COMPANY_INFO = {
   "東電EP":    {contact:"0120-560-545",memo:""},
@@ -293,11 +376,29 @@ function closeBS(){
 // ============================================================
 // 計算ロジック
 // ============================================================
-function getBasicFee(co,ampere,unit){
-  const d=COMPANIES[co];if(!d)return 0;
-  if(unit==="kVA")return d.basicKVA!=null?d.basicKVA*ampere:0;
-  const c=[30,40,50,60].reduce((a,b)=>Math.abs(b-ampere)<Math.abs(a-ampere)?b:a);
-  return d.basicA[c]||0;
+// 月キー(YYYY-MM)に応じた単価セットを返す
+function getRates(co, monthKey){
+  const c=COMPANIES[co];if(!c||!c.rates)return null;
+  // ratesは新しい順に並んでいる想定。fromを超えない最初のものを採用
+  for(const r of c.rates){
+    if(!monthKey||monthKey>=r.from)return r;
+  }
+  return c.rates[c.rates.length-1];
+}
+function getBasicFee(co,ampere,unit,monthKey){
+  const r=getRates(co,monthKey);if(!r)return 0;
+  let base=0;
+  if(unit==="kVA"){
+    base=r.basicKVA!=null?r.basicKVA*ampere:0;
+    // ハルエネ: kVAあたり追加基本料金
+    if(r.addKVA!=null)base+=r.addKVA*ampere;
+  }else{
+    const c=[30,40,50,60].reduce((a,b)=>Math.abs(b-ampere)<Math.abs(a-ampere)?b:a);
+    base=r.basicA[c]||0;
+    // エフエネ: 10Aあたり追加基本料金
+    if(r.addPer10A!=null)base+=r.addPer10A*(c/10);
+  }
+  return base;
 }
 function getFuel(co,monthKey){
   const row=FUEL_ROWS.find(r=>`${r.y}-${String(r.m).padStart(2,'0')}`===monthKey);
@@ -305,49 +406,54 @@ function getFuel(co,monthKey){
   const v=row[co];
   return{fuel:typeof v==="number"?v:(typeof row.HTE==="number"?row.HTE:0),re:row.re||4.18};
 }
-function calcTiers(co,usage){
-  const d=COMPANIES[co];if(!d)return{t1:0,t2:0,t3:0};
+function calcTiers(co,usage,monthKey){
+  const r=getRates(co,monthKey);if(!r)return{t1:0,t2:0,t3:0};
   let t1,t2,t3;
-  if(d.t1fixed!=null){
-    t1=d.t1fixed;
-    t2=Math.max(0,Math.min(usage,d.t2qty)-d.t1qty)*d.t2p;
-    t3=Math.max(0,usage-d.t2qty)*d.t3p;
+  if(r.t1fixed!=null){
+    t1=r.t1fixed;
+    t2=Math.max(0,Math.min(usage,r.t2qty)-r.t1qty)*r.t2p;
+    t3=Math.max(0,usage-r.t2qty)*r.t3p;
   }else{
-    t1=Math.min(usage,d.t1qty)*d.t1p;
-    t2=Math.max(0,Math.min(usage,d.t2qty)-d.t1qty)*d.t2p;
-    t3=Math.max(0,usage-d.t2qty)*d.t3p;
+    t1=Math.min(usage,r.t1qty)*r.t1p;
+    t2=Math.max(0,Math.min(usage,r.t2qty)-r.t1qty)*r.t2p;
+    t3=Math.max(0,usage-r.t2qty)*r.t3p;
   }
-  return{t1:Math.round(t1*100)/100,t2:Math.round(t2*100)/100,t3:Math.round(t3*100)/100};
+  // ハルエネ: kWhあたり追加単価（全使用量に加算）
+  let addKWhAmt=0;
+  if(r.addKWh!=null)addKWhAmt=usage*r.addKWh;
+  return{t1:Math.round(t1*100)/100,t2:Math.round(t2*100)/100,t3:Math.round(t3*100)/100,addKWh:Math.round(addKWhAmt*100)/100};
 }
 function calcTotal(co,usage,ampere,unit,monthKey,settoVal,hteDiscount){
-  const basic=getBasicFee(co,ampere,unit);
-  const tiers=calcTiers(co,usage);
+  const basic=getBasicFee(co,ampere,unit,monthKey);
+  const tiers=calcTiers(co,usage,monthKey);
   const{fuel,re}=getFuel(co,monthKey);
   const fuelAmt=Math.round(fuel*usage*100)/100;
   const reAmt=Math.round(re*usage*100)/100;
   const discount=co==="HTE"?hteDiscount:settoVal;
-  const total=basic+tiers.t1+tiers.t2+tiers.t3+fuelAmt+reAmt+discount;
-  return{basic,t1:tiers.t1,t2:tiers.t2,t3:tiers.t3,fuel:fuelAmt,re:reAmt,setto:discount,total:Math.round(total)};
+  const addKWh=tiers.addKWh||0;
+  const total=basic+tiers.t1+tiers.t2+tiers.t3+addKWh+fuelAmt+reAmt+discount;
+  return{basic,t1:tiers.t1,t2:tiers.t2,t3:tiers.t3,addKWh,fuel:fuelAmt,re:reAmt,setto:discount,total:Math.round(total)};
 }
 function reverseCalc(co,totalBill,ampere,unit,monthKey,settoVal){
-  const d=COMPANIES[co];if(!d)return 0;
-  const basic=getBasicFee(co,ampere,unit);
+  const r=getRates(co,monthKey);if(!r)return 0;
+  const basic=getBasicFee(co,ampere,unit,monthKey);
   const{fuel,re}=getFuel(co,monthKey);
+  const addKWh=r.addKWh||0;
   const remaining=totalBill-basic-settoVal;
-  if(d.t1fixed!=null){
-    const r2=d.t2p+fuel+re,r3=d.t3p+fuel+re;
-    const c200=d.t1fixed+200*(fuel+re);
-    const c300=c200+(d.t2qty-d.t1qty)*r2;
-    if(remaining<=c200)return d.t1qty;
-    if(remaining<=c300)return Math.ceil(d.t1qty+(remaining-c200)/r2);
-    return Math.ceil(d.t2qty+(remaining-c300)/r3);
+  if(r.t1fixed!=null){
+    const r2=r.t2p+fuel+re+addKWh,r3=r.t3p+fuel+re+addKWh;
+    const c200=r.t1fixed+200*(fuel+re+addKWh);
+    const c300=c200+(r.t2qty-r.t1qty)*r2;
+    if(remaining<=c200)return r.t1qty;
+    if(remaining<=c300)return Math.ceil(r.t1qty+(remaining-c200)/r2);
+    return Math.ceil(r.t2qty+(remaining-c300)/r3);
   }
-  const r1=d.t1p+fuel+re,r2=d.t2p+fuel+re,r3=d.t3p+fuel+re;
-  const max1=d.t1qty*r1,max2=(d.t2qty-d.t1qty)*r2;
+  const r1=r.t1p+fuel+re+addKWh,r2=r.t2p+fuel+re+addKWh,r3=r.t3p+fuel+re+addKWh;
+  const max1=r.t1qty*r1,max2=(r.t2qty-r.t1qty)*r2;
   let u=0;
   if(remaining<=max1)u=remaining/r1;
-  else if(remaining<=max1+max2)u=d.t1qty+(remaining-max1)/r2;
-  else u=d.t2qty+(remaining-max1-max2)/r3;
+  else if(remaining<=max1+max2)u=r.t1qty+(remaining-max1)/r2;
+  else u=r.t2qty+(remaining-max1-max2)/r3;
   return Math.max(0,Math.ceil(u));
 }
 
